@@ -15,7 +15,7 @@
       ],
       [
         "Fabric",
-        "Velvet, pista green"
+        "Mosa velvet, pista green"
       ],
       [
         "Frame",
@@ -46,7 +46,26 @@
     "photos": [
       "08"
     ],
-    "text": "Charcoal velvet corner sofa with diamond-quilted arms, gold trim and a crystal-button tufted ottoman table."
+    "text": "Charcoal grey corner sofa with diamond-quilted arms, gold trim and a crystal-button tufted ottoman table.",
+    "price": 32000,
+    "specs": [
+      [
+        "Fabric",
+        "Mosa fabric, grey"
+      ],
+      [
+        "Frame",
+        "Teak wood"
+      ],
+      [
+        "Cushion foam",
+        "40-density foam"
+      ],
+      [
+        "Legs",
+        "Golden T-legs"
+      ]
+    ]
   },
   {
     "slug": "grey-l-shape-sofa-with-marble-top-table",
@@ -59,12 +78,39 @@
   },
   {
     "slug": "teal-l-shape-sofa-with-tufted-ottoman-table",
-    "name": "Teal L-Shape Sofa with Tufted Ottoman Table",
+    "name": "Sea Green L-Shape Sofa with Tufted Ottoman Table",
     "cat": "l",
     "photos": [
       "10"
     ],
-    "text": "Teal velvet corner sofa with channel-stitched seats, quilted cushions and a tufted ottoman table with puffs."
+    "text": "7-seater sea green velvet corner sofa with channel-stitched seats and a tufted ottoman table. One single seat is movable, so you can fit it on either side to make the sofa bigger or smaller.",
+    "price": 38000,
+    "specs": [
+      [
+        "Seating",
+        "7-seater"
+      ],
+      [
+        "Adjustable",
+        "1 single seat fits on any side"
+      ],
+      [
+        "Fabric",
+        "Mosa fabric, sea green"
+      ],
+      [
+        "Frame",
+        "Teak wood"
+      ],
+      [
+        "Cushion foam",
+        "40-density foam"
+      ],
+      [
+        "Legs",
+        "Wire legs"
+      ]
+    ]
   },
   {
     "slug": "charcoal-l-shape-sofa-with-marble-ottoman",
@@ -82,7 +128,29 @@
     "photos": [
       "15"
     ],
-    "text": "Grey velvet corner sofa with gold-button cushions, a white tufted centre table and quilted puffs."
+    "text": "7-seater grey suede corner sofa with gold-button cushions, a white tufted centre table and two puffs.",
+    "specs": [
+      [
+        "Seating",
+        "7-seater"
+      ],
+      [
+        "Set includes",
+        "Sofa, centre table and 2 puffs"
+      ],
+      [
+        "Fabric",
+        "Suede, grey"
+      ],
+      [
+        "Frame",
+        "Teak wood"
+      ],
+      [
+        "Cushion foam",
+        "40-density foam"
+      ]
+    ]
   },
   {
     "slug": "black-leatherette-l-shape-sofa-with-diamond-table",
@@ -91,7 +159,30 @@
     "photos": [
       "14"
     ],
-    "text": "Black leatherette corner sofa with diamond-stitched arms, gold accents and a matching quilted centre table."
+    "text": "7-seater black leatherette corner sofa with diamond-stitched arms, gold trim and a matching tufted centre table.",
+    "price": 35000,
+    "specs": [
+      [
+        "Seating",
+        "7-seater"
+      ],
+      [
+        "Fabric",
+        "Leatherette"
+      ],
+      [
+        "Frame",
+        "Teak wood"
+      ],
+      [
+        "Cushion foam",
+        "40-density foam"
+      ],
+      [
+        "Legs",
+        "Golden steel legs"
+      ]
+    ]
   },
   {
     "slug": "black-leatherette-l-shape-sofa-with-star-table",

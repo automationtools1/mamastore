@@ -243,3 +243,4 @@ a.card-img { display: block; }
 }
 @media (max-width: 860px) { .card-actions .btn-outline { display: none; } }
 .pdp-info .card-cat { display: inline-block; }
+.mark-img { width: 38px; height: 38px; border-radius: 10px; flex: none; }

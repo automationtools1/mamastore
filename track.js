@@ -67,9 +67,9 @@ function eventId() {
   return "ri_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
 }
 // Browser Pixel + server copy with the same event name + id → Meta counts it once.
-function sendEvent(name, data) {
-  var id = eventId();
-  try { fbq("track", name, data, { eventID: id }); } catch (e) { /* blocked */ }
+function sendEvent(name, data, fixedId, serverOnly) {
+  var id = fixedId || eventId();
+  if (!serverOnly) { try { fbq("track", name, data, { eventID: id }); } catch (e) { /* blocked */ } }
   try {
     var body = JSON.stringify({
       event: name, id: id, url: location.href, data: data,
@@ -80,6 +80,11 @@ function sendEvent(name, data) {
     }
   } catch (e) { /* never block the visitor */ }
 }
+// Every visit is noted on our server (not sent to Meta) so a visitor who never
+// calls or WhatsApps within 8 hours can be reported as a JunkLead later.
+setTimeout(function () { sendEvent("Visit", {}, null, true); }, 2500); // after Meta sets _fbp
+
+function today() { var d = new Date(); return d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2); }
 // One Contact per button per 2 seconds — a double tap must not count twice.
 var lastContact = {};
 function trackContact(method, name) {
@@ -87,6 +92,15 @@ function trackContact(method, name) {
   if (lastContact[key] && now - lastContact[key] < 2000) return;
   lastContact[key] = now;
   sendEvent("Contact", { content_name: name || "General enquiry", content_category: "furniture", method: method });
+  // Qualified lead: Meta's standard Lead event, once per visitor per day.
+  // Same event id from browser and server (and for repeat clicks) → counted once.
+  var day = today(), seen = "";
+  try { seen = localStorage.getItem("ri_lead_day") || ""; } catch (e) { /* storage blocked */ }
+  if (seen !== day) {
+    try { localStorage.setItem("ri_lead_day", day); } catch (e) { /* storage blocked */ }
+    sendEvent("Lead", { content_name: name || "General enquiry", content_category: "furniture", lead_type: "qualified", method: method },
+      "lead_" + EXTERNAL_ID.slice(0, 20) + "_" + day);
+  }
 }
 // Every WhatsApp / call link on the page, including ones added later.
 if (!window.__riClicks) {

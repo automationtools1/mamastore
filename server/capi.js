@@ -65,10 +65,15 @@ async function sendToMeta(event) {
     const r = await fetch(`https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${encodeURIComponent(TOKEN)}`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
     });
-    if (!r.ok) { console.error("[capi]", event.event_name, r.status, (await r.text()).slice(0, 300)); return false; }
+    if (!r.ok) {
+      // Meta echoes the token in some errors — never let it reach the log.
+      const msg = (await r.text()).replace(/EAA[A-Za-z0-9]+/g, "EAA…(hidden)").slice(0, 300);
+      console.error("[capi]", event.event_name, r.status, msg);
+      return false;
+    }
     return true;
   } catch (e) {
-    console.error("[capi] send failed:", e.message);
+    console.error("[capi] send failed:", String(e.message).replace(/EAA[A-Za-z0-9]+/g, "EAA…(hidden)"));
     return false;
   }
 }
@@ -127,7 +132,10 @@ http.createServer((req, res) => {
       },
     });
   });
-}).listen(PORT, "127.0.0.1", () => console.log(`[capi] listening on 127.0.0.1:${PORT}, pixel ${PIXEL_ID ? "set" : "MISSING"}, token ${TOKEN ? "set" : "MISSING"}, junk after ${JUNK_AFTER_MS / 3600_000}h, visitors ${Object.keys(visitors).length}`));
+}).listen(PORT, "127.0.0.1", () => {
+  if (TOKEN && (TOKEN.indexOf("EAA", 3) !== -1 || !/^EAA[A-Za-z0-9]+$/.test(TOKEN))) console.error("[capi] WARNING: META_CAPI_TOKEN looks wrong (pasted twice, or has spaces/quotes)");
+  console.log(`[capi] listening on 127.0.0.1:${PORT}, pixel ${PIXEL_ID ? "set" : "MISSING"}, token ${TOKEN ? "set" : "MISSING"}, junk after ${JUNK_AFTER_MS / 3600_000}h, visitors ${Object.keys(visitors).length}`);
+});
 
 // ---- junk-lead job ----
 let running = false;

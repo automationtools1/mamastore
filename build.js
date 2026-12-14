@@ -19,6 +19,8 @@ const wa = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 const WA_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`;
 const PHONE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>`;
 
+const priceText = (p) => p.price ? "₹" + p.price.toLocaleString("en-IN") : "Price on request";
+
 function related(p) {
   const same = products.filter((q) => q.slug !== p.slug && q.cat === p.cat);
   const other = products.filter((q) => q.slug !== p.slug && q.cat !== p.cat);
@@ -27,7 +29,7 @@ function related(p) {
 
 function page(p) {
   const url = `${SITE}/sofas/${p.slug}/`;
-  const msg = `Hi Radhey Interior, I'm interested in the "${p.name}" (${url}). Please share the price.`;
+  const msg = `Hi Radhey Interior, I'm interested in the "${p.name}" (${url}).${p.price ? "" : " Please share the price."}`;
   const desc = `${p.text} Available at our showroom, or made to order in your size and colour. Enquire on WhatsApp.`;
   const slides = p.photos.map((id, i) =>
     `<li class="g-slide" style="background-image:url(/images/sofa-${id}-card.webp)"><img src="/images/sofa-${id}-md.webp" srcset="/images/sofa-${id}-card.webp 720w, /images/sofa-${id}-md.webp 1024w, /images/sofa-${id}.webp 1600w" sizes="(max-width: 860px) 100vw, 56vw" data-full="/images/sofa-${id}.webp" data-small="/images/sofa-${id}-card.webp" alt="${esc(p.name)} — photo ${i + 1}" width="1600" height="1200" decoding="async"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></li>`).join("\n          ");
@@ -39,7 +41,7 @@ function page(p) {
           <div class="card-body">
             <span class="card-cat">${CAT[q.cat]}</span>
             <h3><a class="card-link" href="/sofas/${q.slug}/">${esc(q.name)}</a></h3>
-            <span class="price">Price on request</span>
+            <span class="price">${priceText(q)}</span>
           </div>
         </article>`).join("");
 
@@ -110,8 +112,12 @@ function page(p) {
       <section class="pdp-info">
         <span class="card-cat">${CAT[p.cat]}</span>
         <h1>${esc(p.name)}</h1>
-        <p class="pdp-price">Price on request <span>· ask on WhatsApp</span></p>
+        <p class="pdp-price">${priceText(p)} <span>· ${p.price ? "ask on WhatsApp for offers" : "ask on WhatsApp"}</span></p>
         <p class="pdp-desc">${esc(p.text)}</p>
+        ${p.specs ? `<h2 class="pdp-specs-title">Specifications</h2>
+        <dl class="pdp-specs">
+          ${p.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("\n          ")}
+        </dl>` : ""}
 
         <div class="pdp-cta">
           <a class="btn btn-wa btn-lg" data-product="${esc(p.name)}" target="_blank" rel="noopener" href="${wa(msg)}">${WA_ICON}<span>Enquire on WhatsApp</span></a>

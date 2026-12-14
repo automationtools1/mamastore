@@ -248,3 +248,9 @@ a.card-img { display: block; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-name { font: 650 23px/1 Fraunces, Georgia, serif; color: var(--teal); }
 .brand-sub { font: 600 10px/1 Inter, sans-serif; color: var(--gold); letter-spacing: .34em; text-transform: uppercase; margin-top: 5px; }
+
+.pdp-specs-title { font-size: 1rem; font-weight: 600; margin: 0 0 8px; }
+.pdp-specs { margin: 0 0 22px; border-top: 1px solid var(--line); max-width: 52ch; }
+.pdp-specs div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.pdp-specs dt { color: var(--muted); font-size: .95rem; }
+.pdp-specs dd { margin: 0; font-weight: 500; }

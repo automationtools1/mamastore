@@ -1,12 +1,43 @@
 [
   {
     "slug": "bottle-green-l-shape-sofa-with-armchair",
-    "name": "Bottle Green L-Shape Sofa with Armchair",
+    "name": "Pista Green L-Shape Sofa with Armchair",
     "cat": "l",
     "photos": [
       "07"
     ],
-    "text": "Bottle green velvet corner sofa with a matching armchair, studded centre table, two puffs and gold metal legs."
+    "text": "9-seater pista green velvet corner sofa with a matching armchair, a tufted centre table with a glass top and two puffs.",
+    "price": 45000,
+    "specs": [
+      [
+        "Seating",
+        "9-seater"
+      ],
+      [
+        "Fabric",
+        "Velvet, pista green"
+      ],
+      [
+        "Frame",
+        "Teak wood"
+      ],
+      [
+        "Cushion foam",
+        "40-density HR foam"
+      ],
+      [
+        "Legs",
+        "Golden wire legs"
+      ],
+      [
+        "Armrests",
+        "Light polished wood finish"
+      ],
+      [
+        "Centre table",
+        "3 × 3 ft glass top"
+      ]
+    ]
   },
   {
     "slug": "charcoal-l-shape-sofa-with-tufted-ottoman-table",

@@ -22,7 +22,7 @@ function render(filter) {
         '<span class="card-cat">' + CAT_LABEL[s.cat] + "</span>" +
         '<h3><a class="card-link" href="' + url + '">' + esc(s.name) + "</a></h3>" +
         "<p>" + esc(s.text) + "</p>" +
-        '<span class="price">Price on request</span>' +
+        '<span class="price">' + (s.price ? "₹" + s.price.toLocaleString("en-IN") : "Price on request") + "</span>" +
         '<div class="card-actions">' +
           '<a class="btn btn-outline btn-sm" href="' + url + '">View details</a>' +
           '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-product="' + esc(s.name) + '" href="' + waLink(enquiry(s)) + '">Enquire</a>' +

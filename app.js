@@ -16,7 +16,7 @@ function render(filter) {
     card.innerHTML =
       '<a class="card-img" href="' + url + '" aria-label="' + esc(s.name) + '">' +
         '<img src="images/sofa-' + s.photos[0] + '-card.webp" alt="' + esc(s.name) + '" width="720" height="540" loading="lazy">' +
-        '<span class="badge">' + s.photos.length + " photos</span>" +
+        (s.photos.length > 1 ? '<span class="badge">' + s.photos.length + " photos</span>" : "") +
       "</a>" +
       '<div class="card-body">' +
         '<span class="card-cat">' + CAT_LABEL[s.cat] + "</span>" +

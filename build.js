@@ -35,7 +35,7 @@ function page(p) {
     `<button class="g-thumb" type="button" aria-label="Photo ${i + 1}" aria-current="${i ? "false" : "true"}"><img src="/images/sofa-${id}-card.webp" alt="" width="720" height="540" loading="lazy"></button>`).join("\n          ");
   const rel = related(p).map((q) => `
         <article class="card">
-          <a class="card-img" href="/sofas/${q.slug}/" aria-label="${esc(q.name)}"><img src="/images/sofa-${q.photos[0]}-card.webp" alt="${esc(q.name)}" width="720" height="540" loading="lazy"><span class="badge">${q.photos.length} photos</span></a>
+          <a class="card-img" href="/sofas/${q.slug}/" aria-label="${esc(q.name)}"><img src="/images/sofa-${q.photos[0]}-card.webp" alt="${esc(q.name)}" width="720" height="540" loading="lazy">${q.photos.length > 1 ? `<span class="badge">${q.photos.length} photos</span>` : ""}</a>
           <div class="card-body">
             <span class="card-cat">${CAT[q.cat]}</span>
             <h3><a class="card-link" href="/sofas/${q.slug}/">${esc(q.name)}</a></h3>
@@ -99,11 +99,11 @@ function page(p) {
           </ul>
           <button class="g-nav g-prev" type="button" aria-label="Previous photo">‹</button>
           <button class="g-nav g-next" type="button" aria-label="Next photo">›</button>
-          <span class="g-count" id="g-count">1 / ${p.photos.length}</span>
+          ${p.photos.length > 1 ? `<span class="g-count" id="g-count">1 / ${p.photos.length}</span>` : ""}
         </div>
-        <div class="g-thumbs">
+        ${p.photos.length > 1 ? `<div class="g-thumbs">
           ${thumbs}
-        </div>
+        </div>` : ""}
       </section>
 
       <section class="pdp-info">

@@ -93,14 +93,15 @@ function trackContact(method, name) {
   if (lastContact[key] && now - lastContact[key] < 2000) return;
   lastContact[key] = now;
   sendEvent("Contact", { content_name: name || "General enquiry", content_category: "furniture", method: method });
-  // QualifiedLead (custom event), once per visitor per day — optimise ads on it via a Custom Conversion.
+  // QualifiedLead (custom event) — optimise ads on it via a Custom Conversion.
   // Same event id from browser and server (and for repeat clicks) → counted once.
-  var day = today(), seen = "";
-  try { seen = localStorage.getItem("ri_lead_day") || ""; } catch (e) { /* storage blocked */ }
+  // Once per visitor per day for EACH of Call and WhatsApp.
+  var day = today(), seen = "", slot = "ri_lead_" + method;
+  try { seen = localStorage.getItem(slot) || ""; } catch (e) { /* storage blocked */ }
   if (seen !== day) {
-    try { localStorage.setItem("ri_lead_day", day); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem(slot, day); } catch (e) { /* storage blocked */ }
     sendEvent("QualifiedLead", { content_name: name || "General enquiry", content_category: "furniture", lead_type: "qualified", method: method },
-      "lead_" + EXTERNAL_ID.slice(0, 20) + "_" + day);
+      "lead_" + method + "_" + EXTERNAL_ID.slice(0, 20) + "_" + day);
   }
 }
 // Every WhatsApp / call link on the page, including ones added later.

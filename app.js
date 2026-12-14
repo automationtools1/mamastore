@@ -15,6 +15,42 @@ var SOFAS = [
 ];
 var CAT_LABEL = { l: "L-shape sofa", leather: "Leatherette sofa", set: "Sofa set" };
 
+// ---- Meta Pixel + Conversions API -------------------------------------------
+// Pixel ID is public (it is in every page's source anyway). The CAPI access
+// token lives ONLY on the server (/etc/radheyinterior/site.env) — never here.
+var PIXEL_ID = "794125690127984";
+!function (f, b, e, v, n, t, s) {
+  if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+  if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+  t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+}(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+fbq("init", PIXEL_ID);
+fbq("track", "PageView");
+
+function eventId() {
+  return "ri_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+}
+// Same event id on both sides → Meta counts the click once.
+function trackContact(method, name) {
+  var id = eventId();
+  var data = { content_name: name || "Radhey Interior", content_category: "sofa", method: method };
+  try { fbq("track", "Contact", data, { eventID: id }); } catch (e) { /* blocked */ }
+  try {
+    var body = JSON.stringify({ event: "Contact", id: id, url: location.href, data: data });
+    if (!(navigator.sendBeacon && navigator.sendBeacon("/api/event", new Blob([body], { type: "application/json" })))) {
+      fetch("/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true });
+    }
+  } catch (e) { /* never block the click */ }
+}
+// One listener for every WhatsApp / call link, including ones added later.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  var href = a.getAttribute("href") || "";
+  if (href.indexOf("https://wa.me/") === 0) trackContact("whatsapp", a.getAttribute("data-product") || "General enquiry");
+  else if (href.indexOf("tel:") === 0) trackContact("call", "Phone call");
+}, true);
+
 function waLink(msg) {
   return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
 }
@@ -48,7 +84,7 @@ function render(filter) {
         "<h3>" + s.name + "</h3>" +
         "<p>" + s.text + "</p>" +
         '<span class="price">Price on request · made to your size</span>' +
-        '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + waLink(enquiry(s)) + '">Enquire on WhatsApp</a>' +
+        '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-product="' + s.name.replace(/"/g, "&quot;") + '" href="' + waLink(enquiry(s)) + '">Enquire on WhatsApp</a>' +
       "</div>";
     card.querySelector(".card-img").addEventListener("click", function () { openViewer(i, 0); });
     grid.appendChild(card);
@@ -74,6 +110,7 @@ function show() {
   document.getElementById("v-title").textContent = s.name;
   document.getElementById("v-count").textContent = "Photo " + (cur.p + 1) + " of " + s.photos.length;
   document.getElementById("v-wa").href = waLink(enquiry(s));
+  document.getElementById("v-wa").setAttribute("data-product", s.name);
   document.querySelectorAll(".v-nav").forEach(function (n) { n.hidden = s.photos.length < 2; });
 }
 function openViewer(s, p) {

@@ -38,10 +38,18 @@
   var viewer = document.getElementById("viewer");
   var vImg = document.getElementById("v-img");
   var vCount = document.getElementById("v-count");
+  // Show what is already loaded at once, swap in the full-size photo when it arrives.
   function show() {
     var img = slides[cur].querySelector("img");
-    vImg.src = img.getAttribute("data-full") || img.src;
+    var full = img.getAttribute("data-full") || img.src;
+    vImg.src = img.currentSrc || img.getAttribute("data-small") || full;
     vImg.alt = img.alt;
+    // Phones: the medium photo already fills the screen — skip the big download.
+    if (window.innerWidth * (window.devicePixelRatio || 1) > 1100) {
+      var want = cur, hi = new Image();
+      hi.onload = function () { if (want === cur && viewer.open) vImg.src = full; };
+      hi.src = full;
+    }
     vCount.textContent = "Photo " + (cur + 1) + " of " + slides.length;
   }
   slides.forEach(function (s, k) {

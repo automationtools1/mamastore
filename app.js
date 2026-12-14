@@ -39,3 +39,18 @@ document.querySelectorAll(".filters button").forEach(function (b) {
     render(b.getAttribute("data-f"));
   });
 });
+
+// Start loading a product page and its photo as soon as a finger / mouse is on the card.
+var warmed = {};
+function warm(e) {
+  var a = e.target.closest && e.target.closest(".card a[href^='sofas/']");
+  if (!a) return;
+  var href = a.getAttribute("href");
+  if (warmed[href]) return;
+  warmed[href] = true;
+  var l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l);
+  var s = SOFAS.find(function (p) { return href === "sofas/" + p.slug + "/"; });
+  if (s) { var im = new Image(); im.src = "images/sofa-" + s.photos[0] + (window.innerWidth > 860 ? "-md" : "-card") + ".webp"; }
+}
+grid.addEventListener("pointerover", warm, { passive: true });
+grid.addEventListener("touchstart", warm, { passive: true });

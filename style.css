@@ -197,7 +197,7 @@ a.card-img { display: block; }
 .g-stage { position: relative; border-radius: 20px; overflow: hidden; background: #dfe3e2; }
 .g-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 0; list-style: none; }
 .g-track::-webkit-scrollbar { display: none; }
-.g-slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 3; cursor: zoom-in; }
+.g-slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 3; cursor: zoom-in; background: #dfe3e2 center / cover no-repeat; }
 .g-slide img { width: 100%; height: 100%; object-fit: cover; }
 .g-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #111; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
 .g-prev { left: 12px; } .g-next { right: 12px; }

@@ -30,7 +30,7 @@ function page(p) {
   const msg = `Hi Radhey Interior, I'm interested in the "${p.name}" (${url}). Please share the price.`;
   const desc = `${p.text} Available at our showroom, or made to order in your size and colour. Enquire on WhatsApp.`;
   const slides = p.photos.map((id, i) =>
-    `<li class="g-slide"><img src="/images/sofa-${id}.webp" data-full="/images/sofa-${id}.webp" alt="${esc(p.name)} — photo ${i + 1}" width="1600" height="1200"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></li>`).join("\n          ");
+    `<li class="g-slide" style="background-image:url(/images/sofa-${id}-card.webp)"><img src="/images/sofa-${id}-md.webp" srcset="/images/sofa-${id}-card.webp 720w, /images/sofa-${id}-md.webp 1024w, /images/sofa-${id}.webp 1600w" sizes="(max-width: 860px) 100vw, 56vw" data-full="/images/sofa-${id}.webp" data-small="/images/sofa-${id}-card.webp" alt="${esc(p.name)} — photo ${i + 1}" width="1600" height="1200" decoding="async"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></li>`).join("\n          ");
   const thumbs = p.photos.map((id, i) =>
     `<button class="g-thumb" type="button" aria-label="Photo ${i + 1}" aria-current="${i ? "false" : "true"}"><img src="/images/sofa-${id}-card.webp" alt="" width="720" height="540" loading="lazy"></button>`).join("\n          ");
   const rel = related(p).map((q) => `
@@ -66,6 +66,7 @@ function page(p) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/images/sofa-${p.photos[0]}-md.webp" imagesrcset="/images/sofa-${p.photos[0]}-card.webp 720w, /images/sofa-${p.photos[0]}-md.webp 1024w, /images/sofa-${p.photos[0]}.webp 1600w" imagesizes="(max-width: 860px) 100vw, 56vw" fetchpriority="high">
 <link rel="stylesheet" href="/style.css?v=${V}">
 </head>
 <body class="pdp-body">

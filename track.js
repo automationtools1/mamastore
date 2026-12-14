@@ -18,7 +18,9 @@ function enquiry(p) {
   t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
 }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 fbq("init", PIXEL_ID);
-fbq("track", "PageView");
+// PageView only on the home page. Product pages send ViewContent instead (product.js).
+var IS_HOME = location.pathname === "/" || location.pathname === "/index.html";
+if (IS_HOME) fbq("track", "PageView");
 
 function eventId() {
   return "ri_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);

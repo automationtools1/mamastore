@@ -21,6 +21,7 @@ const PIXEL_ID = env.META_PIXEL_ID || "";
 const TOKEN = env.META_CAPI_TOKEN || "";
 const TEST_CODE = env.META_TEST_EVENT_CODE || "";
 const PORT = Number(env.CAPI_PORT || 3911);
+const DEBUG = env.CAPI_DEBUG === "1" || process.env.CAPI_DEBUG === "1";
 const ALLOWED = new Set(["Contact", "PageView", "ViewContent"]);
 
 const cookie = (header, name) => {
@@ -35,17 +36,19 @@ setInterval(() => hits.clear(), 60_000).unref();
 
 http.createServer((req, res) => {
   if (req.method !== "POST" || req.url !== "/api/event") { res.writeHead(404); return res.end(); }
-  const ip = String(req.headers["x-real-ip"] || req.socket.remoteAddress || "");
+  const ip = String((req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.headers["x-real-ip"] || req.socket.remoteAddress || "");
   const n = (hits.get(ip) || 0) + 1; hits.set(ip, n);
   if (n > 30) { res.writeHead(429); return res.end(); }
   let body = "";
   req.on("data", (c) => { body += c; if (body.length > 4000) req.destroy(); });
   req.on("end", async () => {
     res.writeHead(204); res.end(); // never make the visitor wait
-    if (!PIXEL_ID || !TOKEN) return;
     let b; try { b = JSON.parse(body); } catch { return; }
     if (!b || !ALLOWED.has(b.event) || typeof b.id !== "string") return;
     const data = b.data && typeof b.data === "object" ? b.data : {};
+    const u = b.user && typeof b.user === "object" ? b.user : {};
+    const fbFmt = (v) => (typeof v === "string" && /^fb\.\d\.\d+\.[\w.-]+$/.test(v) ? v.slice(0, 300) : undefined);
+    const extId = typeof u.external_id === "string" && /^[a-f0-9]{64}$/.test(u.external_id) ? u.external_id : undefined;
     const event = {
       event_name: b.event,
       event_time: Math.floor(Date.now() / 1000),
@@ -55,8 +58,9 @@ http.createServer((req, res) => {
       user_data: {
         client_ip_address: ip || undefined,
         client_user_agent: clean(req.headers["user-agent"], 400),
-        fbp: cookie(req.headers.cookie, "_fbp"),
-        fbc: cookie(req.headers.cookie, "_fbc"),
+        fbp: fbFmt(cookie(req.headers.cookie, "_fbp")) || fbFmt(u.fbp),
+        fbc: fbFmt(cookie(req.headers.cookie, "_fbc")) || fbFmt(u.fbc),
+        external_id: extId ? [extId] : undefined,
       },
       custom_data: {
         content_name: clean(data.content_name, 150),
@@ -66,6 +70,8 @@ http.createServer((req, res) => {
     };
     const payload = { data: [event] };
     if (TEST_CODE) payload.test_event_code = TEST_CODE;
+    if (DEBUG) console.log("[capi] event", JSON.stringify(payload));
+    if (!PIXEL_ID || !TOKEN) return;
     try {
       const r = await fetch(`https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${encodeURIComponent(TOKEN)}`, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),

@@ -83,8 +83,8 @@ function render(filter) {
         '<span class="card-cat">' + CAT_LABEL[s.cat] + "</span>" +
         "<h3>" + s.name + "</h3>" +
         "<p>" + s.text + "</p>" +
-        '<span class="price">Price on request · made to your size</span>' +
-        '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-product="' + s.name.replace(/"/g, "&quot;") + '" href="' + waLink(enquiry(s)) + '">Enquire on WhatsApp</a>' +
+        '<span class="price">Price on request</span>' +
+        '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-product="' + s.name.replace(/"/g, "&quot;") + '" href="' + waLink(enquiry(s)) + '">Enquire</a>' +
       "</div>";
     card.querySelector(".card-img").addEventListener("click", function () { openViewer(i, 0); });
     grid.appendChild(card);
@@ -133,3 +133,9 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "ArrowLeft") step(-1);
 });
 document.getElementById("v-wa").target = "_blank";
+
+// Floating WhatsApp button: only after the hero (the hero has its own buttons).
+var floatWa = document.querySelector(".float-wa");
+function toggleFloat() { floatWa.classList.toggle("show", window.scrollY > 520); }
+window.addEventListener("scroll", toggleFloat, { passive: true });
+toggleFloat();

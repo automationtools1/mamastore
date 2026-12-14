@@ -33,7 +33,7 @@ function eventId() {
 // Same event id on both sides → Meta counts the click once.
 function trackContact(method, name) {
   var id = eventId();
-  var data = { content_name: name || "Radhey Interior", content_category: "sofa", method: method };
+  var data = { content_name: name || "Radhey Interior", content_category: "furniture", method: method };
   try { fbq("track", "Contact", data, { eventID: id }); } catch (e) { /* blocked */ }
   try {
     var body = JSON.stringify({ event: "Contact", id: id, url: location.href, data: data });

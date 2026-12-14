@@ -62,7 +62,7 @@ h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 650; line-heigh
 .hero h1 span { color: var(--gold); font-style: italic; }
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 46ch; margin: 18px 0 28px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.facts { list-style: none; display: flex; gap: 28px; padding: 0; margin: 34px 0 0; flex-wrap: wrap; }
+.facts { list-style: none; display: flex; gap: 18px 24px; padding: 0; margin: 34px 0 0; flex-wrap: wrap; }
 .facts li { display: flex; flex-direction: column; }
 .facts strong { font: 650 1.15rem/1.2 Fraunces, serif; }
 .facts span { font-size: .9rem; color: var(--muted); }
@@ -143,3 +143,23 @@ h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 650; line-heigh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* what we make */
+.make { padding: 72px 0; }
+.make .sec-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.make-grid { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.make-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, transform .3s var(--ease); }
+.make-card:hover { border-color: var(--teal-2); transform: translateY(-2px); }
+.make-ico { width: 48px; height: 48px; border-radius: 14px; background: #e6efee; color: var(--teal); display: grid; place-items: center; }
+.make-ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.make-card h3 { font-size: 1.3rem; }
+.make-card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+.make-link { font-weight: 600; color: var(--teal); text-decoration: none; }
+.make-link:hover { text-decoration: underline; }
+.ways { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; margin-top: 22px; }
+.way { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--card); }
+.way h3 { font-size: 1.35rem; margin-bottom: 6px; }
+.way p { margin: 0 0 14px; color: var(--muted); }
+.way-accent { background: #e6efee; border-color: #c9dbd9; }
+@media (max-width: 960px) { .make-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .make-grid, .ways { grid-template-columns: 1fr; } }

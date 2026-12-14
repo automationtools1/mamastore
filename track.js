@@ -69,7 +69,8 @@ function eventId() {
 // Browser Pixel + server copy with the same event name + id → Meta counts it once.
 function sendEvent(name, data, fixedId, serverOnly) {
   var id = fixedId || eventId();
-  if (!serverOnly) { try { fbq("track", name, data, { eventID: id }); } catch (e) { /* blocked */ } }
+  var STANDARD = { Contact: 1, ViewContent: 1, Lead: 1, PageView: 1 };
+  if (!serverOnly) { try { fbq(STANDARD[name] ? "track" : "trackCustom", name, data, { eventID: id }); } catch (e) { /* blocked */ } }
   try {
     var body = JSON.stringify({
       event: name, id: id, url: location.href, data: data,
@@ -92,13 +93,13 @@ function trackContact(method, name) {
   if (lastContact[key] && now - lastContact[key] < 2000) return;
   lastContact[key] = now;
   sendEvent("Contact", { content_name: name || "General enquiry", content_category: "furniture", method: method });
-  // Qualified lead: Meta's standard Lead event, once per visitor per day.
+  // QualifiedLead (custom event), once per visitor per day — optimise ads on it via a Custom Conversion.
   // Same event id from browser and server (and for repeat clicks) → counted once.
   var day = today(), seen = "";
   try { seen = localStorage.getItem("ri_lead_day") || ""; } catch (e) { /* storage blocked */ }
   if (seen !== day) {
     try { localStorage.setItem("ri_lead_day", day); } catch (e) { /* storage blocked */ }
-    sendEvent("Lead", { content_name: name || "General enquiry", content_category: "furniture", lead_type: "qualified", method: method },
+    sendEvent("QualifiedLead", { content_name: name || "General enquiry", content_category: "furniture", lead_type: "qualified", method: method },
       "lead_" + EXTERNAL_ID.slice(0, 20) + "_" + day);
   }
 }

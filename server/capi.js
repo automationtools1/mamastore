@@ -1,7 +1,7 @@
 // Radhey Interior — Meta Conversions API relay + junk-lead job (Node 18+, no dependencies).
 //
 // Browser → POST /api/event (nginx → 127.0.0.1:PORT) with {event, id, url, data, user}.
-//   Contact / ViewContent / Lead  → forwarded to Meta with the same event id the
+//   Contact / ViewContent / QualifiedLead → forwarded to Meta with the same event id the
 //                                   browser Pixel used (Meta counts it once).
 //   Visit (internal)              → only remembered here, never sent to Meta.
 // Every 10 minutes: a visitor seen ≥ JUNK_AFTER_HOURS (default 8) ago who never
@@ -32,7 +32,7 @@ const DATA_DIR = env.DATA_DIR || "/var/lib/radheyinterior";
 const JUNK_AFTER_MS = Number(env.JUNK_AFTER_MS || 0) || Number(env.JUNK_AFTER_HOURS || 8) * 3600_000;
 const CHECK_EVERY_MS = Number(env.JUNK_CHECK_MS || 10 * 60_000);
 const KEEP_MS = 3 * 86_400_000; // forget visitors after 3 days
-const FORWARD = new Set(["Contact", "ViewContent", "Lead"]);
+const FORWARD = new Set(["Contact", "ViewContent", "QualifiedLead"]);
 
 // ---- visitor store (small JSON file) ----
 const DB_FILE = path.join(DATA_DIR, "visitors.json");
@@ -112,7 +112,7 @@ http.createServer((req, res) => {
       v.last = now;
       v.url = v.url || url;
       v.user = { ...v.user, ...Object.fromEntries(Object.entries(userData).filter(([, x]) => x)) };
-      if (b.event === "Contact" || b.event === "Lead") v.contacted = true;
+      if (b.event === "Contact" || b.event === "QualifiedLead") v.contacted = true;
       dirty = true;
     }
 

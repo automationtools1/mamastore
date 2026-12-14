@@ -73,8 +73,8 @@ function page(p) {
 <header class="top">
   <div class="wrap top-in">
     <a href="/" class="brand" aria-label="Radhey Interior home">
-      <img class="mark-img" src="/logo.svg" alt="" width="38" height="38">
-      <span>Radhey <em>Interior</em></span>
+      <img class="mark-img" src="/logo.svg" alt="" width="46" height="46">
+      <span class="brand-text"><span class="brand-name">Radhey</span><span class="brand-sub">Interior</span></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="/#make">What we make</a>

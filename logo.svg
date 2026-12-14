@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Radhey Interior">
-  <rect width="64" height="64" rx="16" fill="#123f3d"/>
-  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#b07f2c" stroke-opacity=".55" stroke-width="1.5"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#ffffff">R</text>
-  <rect x="20" y="50" width="24" height="3" rx="1.5" fill="#b07f2c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" role="img" aria-label="Radhey Interior">
+  <path d="M10 76 q0-14 14-14 h6 v-16 q0-16 16-16 h40 q16 0 16 16 v16 h6 q14 0 14 14 v24 q0 8-8 8 h-96 q-8 0-8-8 Z" fill="#123f3d"/>
+  <rect x="22" y="108" width="7" height="12" rx="2.5" fill="#b07f2c"/>
+  <rect x="103" y="108" width="7" height="12" rx="2.5" fill="#b07f2c"/>
+  <text x="66" y="94" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" fill="#ffffff">R</text>
 </svg>

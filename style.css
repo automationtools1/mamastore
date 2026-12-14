@@ -243,4 +243,8 @@ a.card-img { display: block; }
 }
 @media (max-width: 860px) { .card-actions .btn-outline { display: none; } }
 .pdp-info .card-cat { display: inline-block; }
-.mark-img { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+.mark-img { width: 46px; height: 46px; flex: none; }
+.brand { gap: 8px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name { font: 650 23px/1 Fraunces, Georgia, serif; color: var(--teal); }
+.brand-sub { font: 600 10px/1 Inter, sans-serif; color: var(--gold); letter-spacing: .34em; text-transform: uppercase; margin-top: 5px; }

@@ -210,5 +210,95 @@
       "37"
     ],
     "text": "Mauve and brown 3-seater sofa with V-stitched cushions."
+  },
+  {
+    "slug": "navy-sunburst-bed",
+    "name": "Navy Sunburst Bed",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b1"
+    ],
+    "text": "Navy velvet bed with a sunburst-pleated headboard and a channel-stitched footboard."
+  },
+  {
+    "slug": "grey-tufted-headboard-bed",
+    "name": "Grey Tufted Headboard Bed",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b2"
+    ],
+    "text": "Grey upholstered bed with a tufted headboard and a matching side table."
+  },
+  {
+    "slug": "navy-wide-panel-bed-with-side-tables",
+    "name": "Navy Wide-Panel Bed with Side Tables",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b3"
+    ],
+    "text": "Navy velvet bed with a wide angled headboard, a channel-stitched footboard and two matching side tables."
+  },
+  {
+    "slug": "white-gloss-bed-with-grey-panels",
+    "name": "White Gloss Bed with Grey Panels",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b4"
+    ],
+    "text": "White high-gloss bed with a grey channel-stitched headboard, attached side tables and wall lamps."
+  },
+  {
+    "slug": "grey-diamond-bed-with-gold-lines",
+    "name": "Grey Diamond Bed with Gold Lines",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b5"
+    ],
+    "text": "Grey upholstered bed with a diamond-pattern headboard and footboard, gold inlay lines and a matching side table."
+  },
+  {
+    "slug": "brown-and-white-channel-bed",
+    "name": "Brown & White Channel Bed",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b6"
+    ],
+    "text": "Brown velvet channel-stitched headboard and footboard on a white gloss frame with a gold band."
+  },
+  {
+    "slug": "marble-look-bed-with-beige-panels",
+    "name": "Marble-Look Bed with Beige Panels",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b7"
+    ],
+    "text": "White marble-effect headboard with a beige channel panel, a rounded footboard and a side table."
+  },
+  {
+    "slug": "grey-and-walnut-bed-with-padded-footboard",
+    "name": "Grey & Walnut Bed with Padded Footboard",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b8"
+    ],
+    "text": "Grey upholstered headboard with gold accents, walnut gloss side tables and a padded channel footboard."
+  },
+  {
+    "slug": "white-and-brown-panel-bed",
+    "name": "White & Brown Panel Bed",
+    "cat": "bed",
+    "kind": "bed",
+    "photos": [
+      "b9"
+    ],
+    "text": "White gloss frame with brown velvet panels on the headboard and footboard, and side cabinets."
   }
 ]

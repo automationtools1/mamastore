@@ -2,7 +2,7 @@
 // The CAPI access token lives ONLY on the server (/etc/radheyinterior/site.env).
 var WHATSAPP = "918930755515";
 var PIXEL_ID = "794125690127984";
-var CAT_LABEL = { l: "L-shape sofa", leather: "Leatherette sofa", set: "Sofa set" };
+var CAT_LABEL = { l: "L-shape sofa", leather: "Leatherette sofa", set: "Sofa set", bed: "Bed" };
 
 function waLink(msg) {
   return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);

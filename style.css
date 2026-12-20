@@ -254,3 +254,12 @@ a.card-img { display: block; }
 .pdp-specs div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .pdp-specs dt { color: var(--muted); font-size: .95rem; }
 .pdp-specs dd { margin: 0; font-weight: 500; }
+
+/* Beds: portrait photos (3:4) */
+.beds { padding-top: 0; border-top: 0; }
+.bed-grid .card-img { aspect-ratio: 3 / 4; }
+.pdp-bed .g-slide, .pdp-bed .g-thumb { aspect-ratio: 3 / 4; }
+@media (min-width: 861px) {
+  .pdp-bed .pdp-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+  .pdp-bed .gallery { max-width: 520px; }
+}

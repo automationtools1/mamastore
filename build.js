@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the product pages from data/products.json. Run after any product change:
 //   node build.js
-// Writes: sofas/<slug>/index.html, data/products.js (for the home grid), sitemap.xml.
+// Writes: sofas/<slug>/index.html, beds/<slug>/index.html, data/products.js (for the home grid), sitemap.xml.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +10,16 @@ const SITE = "https://radheyinterior.com";
 const PHONE = "89307 55515";
 const TEL = "+918930755515";
 const WA = "918930755515";
-const CAT = { l: "L-shape sofa", leather: "Leatherette sofa", set: "Sofa set" };
+const CAT = { l: "L-shape sofa", leather: "Leatherette sofa", set: "Sofa set", bed: "Bed" };
+// Sofas live at /sofas/<slug>/ with 4:3 photos (sofa-<id>); beds at /beds/<slug>/ with 3:4 photos (bed-<id>).
+const isBed = (p) => p.kind === "bed";
+const DIR = (p) => (isBed(p) ? "beds" : "sofas");
+const IMG = (p, id, suf = "") => `/images/${isBed(p) ? "bed" : "sofa"}-${id}${suf}.webp`;
+const SRCSET = (p, id) => isBed(p)
+  ? `${IMG(p, id, "-card")} 540w, ${IMG(p, id, "-md")} 768w, ${IMG(p, id)} 1200w`
+  : `${IMG(p, id, "-card")} 720w, ${IMG(p, id, "-md")} 1024w, ${IMG(p, id)} 1600w`;
+const DIM = (p) => (isBed(p) ? 'width="1200" height="1600"' : 'width="1600" height="1200"');
+const CARD_DIM = (p) => (isBed(p) ? 'width="540" height="720"' : 'width="720" height="540"');
 const ROOT = __dirname;
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8"));
 
@@ -22,25 +31,28 @@ const PHONE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10
 const priceText = (p) => p.price ? "₹" + p.price.toLocaleString("en-IN") : "Price on request";
 
 function related(p) {
-  const same = products.filter((q) => q.slug !== p.slug && q.cat === p.cat);
-  const other = products.filter((q) => q.slug !== p.slug && q.cat !== p.cat);
+  const pool = products.filter((q) => q.slug !== p.slug && isBed(q) === isBed(p));
+  const same = pool.filter((q) => q.cat === p.cat);
+  const other = pool.filter((q) => q.cat !== p.cat);
   return same.concat(other).slice(0, 4);
 }
 
 function page(p) {
-  const url = `${SITE}/sofas/${p.slug}/`;
+  const url = `${SITE}/${DIR(p)}/${p.slug}/`;
+  const kindLabel = isBed(p) ? "Beds" : "Sofas";
+  const kindAnchor = isBed(p) ? "/#beds" : "/#sofas";
   const msg = `Hi Radhey Interior, I'm interested in the "${p.name}" (${url}).${p.price ? "" : " Please share the price."}`;
   const desc = `${p.text} Available at our showroom, or made to order in your size and colour. Enquire on WhatsApp.`;
   const slides = p.photos.map((id, i) =>
-    `<li class="g-slide" style="background-image:url(/images/sofa-${id}-card.webp)"><img src="/images/sofa-${id}-md.webp" srcset="/images/sofa-${id}-card.webp 720w, /images/sofa-${id}-md.webp 1024w, /images/sofa-${id}.webp 1600w" sizes="(max-width: 860px) 100vw, 56vw" data-full="/images/sofa-${id}.webp" data-small="/images/sofa-${id}-card.webp" alt="${esc(p.name)} — photo ${i + 1}" width="1600" height="1200" decoding="async"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></li>`).join("\n          ");
+    `<li class="g-slide" style="background-image:url(${IMG(p, id, "-card")})"><img src="${IMG(p, id, "-md")}" srcset="${SRCSET(p, id)}" sizes="${isBed(p) ? "(max-width: 860px) 100vw, 40vw" : "(max-width: 860px) 100vw, 56vw"}" data-full="${IMG(p, id)}" data-small="${IMG(p, id, "-card")}" alt="${esc(p.name)} — photo ${i + 1}" ${DIM(p)} decoding="async"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></li>`).join("\n          ");
   const thumbs = p.photos.map((id, i) =>
-    `<button class="g-thumb" type="button" aria-label="Photo ${i + 1}" aria-current="${i ? "false" : "true"}"><img src="/images/sofa-${id}-card.webp" alt="" width="720" height="540" loading="lazy"></button>`).join("\n          ");
+    `<button class="g-thumb" type="button" aria-label="Photo ${i + 1}" aria-current="${i ? "false" : "true"}"><img src="${IMG(p, id, "-card")}" alt="" ${CARD_DIM(p)} loading="lazy"></button>`).join("\n          ");
   const rel = related(p).map((q) => `
         <article class="card">
-          <a class="card-img" href="/sofas/${q.slug}/" aria-label="${esc(q.name)}"><img src="/images/sofa-${q.photos[0]}-card.webp" alt="${esc(q.name)}" width="720" height="540" loading="lazy">${q.photos.length > 1 ? `<span class="badge">${q.photos.length} photos</span>` : ""}</a>
+          <a class="card-img" href="/${DIR(q)}/${q.slug}/" aria-label="${esc(q.name)}"><img src="${IMG(q, q.photos[0], "-card")}" alt="${esc(q.name)}" ${CARD_DIM(q)} loading="lazy">${q.photos.length > 1 ? `<span class="badge">${q.photos.length} photos</span>` : ""}</a>
           <div class="card-body">
             <span class="card-cat">${CAT[q.cat]}</span>
-            <h3><a class="card-link" href="/sofas/${q.slug}/">${esc(q.name)}</a></h3>
+            <h3><a class="card-link" href="/${DIR(q)}/${q.slug}/">${esc(q.name)}</a></h3>
             <span class="price">${priceText(q)}</span>
           </div>
         </article>`).join("");
@@ -68,10 +80,10 @@ function page(p) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/images/sofa-${p.photos[0]}-md.webp" imagesrcset="/images/sofa-${p.photos[0]}-card.webp 720w, /images/sofa-${p.photos[0]}-md.webp 1024w, /images/sofa-${p.photos[0]}.webp 1600w" imagesizes="(max-width: 860px) 100vw, 56vw" fetchpriority="high">
+<link rel="preload" as="image" href="${IMG(p, p.photos[0], "-md")}" imagesrcset="${SRCSET(p, p.photos[0])}" imagesizes="${isBed(p) ? "(max-width: 860px) 100vw, 40vw" : "(max-width: 860px) 100vw, 56vw"}" fetchpriority="high">
 <link rel="stylesheet" href="/style.css?v=${V}">
 </head>
-<body class="pdp-body">
+<body class="pdp-body${isBed(p) ? " pdp-bed" : ""}">
 
 <header class="top">
   <div class="wrap top-in">
@@ -82,6 +94,7 @@ function page(p) {
     <nav class="nav" aria-label="Main">
       <a href="/#make">What we make</a>
       <a href="/#sofas">Sofas</a>
+      <a href="/#beds">Beds</a>
       <a href="/#contact">Contact</a>
     </nav>
     <a class="btn btn-wa btn-sm" data-product="${esc(p.name)}" target="_blank" rel="noopener" href="${wa(msg)}">${WA_ICON}<span>WhatsApp</span></a>
@@ -91,7 +104,7 @@ function page(p) {
 <main class="pdp" data-product-page data-name="${esc(p.name)}">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">›</span><a href="/#sofas">Sofas</a><span aria-hidden="true">›</span><span aria-current="page">${esc(p.name)}</span>
+      <a href="/">Home</a><span aria-hidden="true">›</span><a href="${kindAnchor}">${kindLabel}</a><span aria-hidden="true">›</span><span aria-current="page">${esc(p.name)}</span>
     </nav>
 
     <div class="pdp-grid">
@@ -141,7 +154,7 @@ function page(p) {
       <h2 id="rel-title">You may also like</h2>
       <div class="grid related-grid">${rel}
       </div>
-      <a class="btn btn-outline btn-sm all-link" href="/#sofas">See all sofas</a>
+      <a class="btn btn-outline btn-sm all-link" href="${kindAnchor}">See all ${kindLabel.toLowerCase()}</a>
     </section>
   </div>
 </main>
@@ -185,8 +198,9 @@ const V = crypto.createHash("sha1").update(["style.css", "track.js", "app.js", "
 
 // 1) product pages
 fs.rmSync(path.join(ROOT, "sofas"), { recursive: true, force: true });
+fs.rmSync(path.join(ROOT, "beds"), { recursive: true, force: true });
 for (const p of products) {
-  const dir = path.join(ROOT, "sofas", p.slug);
+  const dir = path.join(ROOT, DIR(p), p.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), page(p));
 }
@@ -194,7 +208,7 @@ for (const p of products) {
 const idx = path.join(ROOT, "index.html");
 fs.writeFileSync(idx, fs.readFileSync(idx, "utf8").replace(/(href|src)="(style\.css|track\.js|app\.js|data\/products\.js)(\?v=[a-z0-9]+)?"/g, `$1="$2?v=${V}"`));
 // 3) sitemap + robots
-const urls = [`${SITE}/`].concat(products.map((p) => `${SITE}/sofas/${p.slug}/`));
+const urls = [`${SITE}/`].concat(products.map((p) => `${SITE}/${DIR(p)}/${p.slug}/`));
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /server/\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`built ${products.length} product pages, asset version ${V}`);
